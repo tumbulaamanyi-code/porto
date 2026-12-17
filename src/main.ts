@@ -425,3 +425,13 @@ const observer = new IntersectionObserver(
   { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
 )
 revealElements.forEach((el) => observer.observe(el))
+
+// --- PWA service worker registration ---
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    const swUrl = `${import.meta.env.BASE_URL}sw.js`
+    navigator.serviceWorker.register(swUrl).catch(() => {
+      // Service worker registration failed (e.g. non-HTTPS local context); app still works.
+    })
+  })
+}
