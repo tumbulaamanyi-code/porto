@@ -1,6 +1,6 @@
 /* Simple service worker for the portfolio PWA.
  * Provides installability and basic offline support on GitHub Pages (/porto/). */
-const CACHE_NAME = 'ac-portfolio-v1';
+const CACHE_NAME = 'ac-portfolio-v2';
 const BASE = '/porto/';
 
 const PRECACHE_URLS = [
@@ -10,7 +10,9 @@ const PRECACHE_URLS = [
   BASE + 'icons.svg',
   BASE + 'manifest.webmanifest',
   BASE + 'icon-192.png',
-  BASE + 'icon-512.png'
+  BASE + 'icon-512.png',
+  BASE + 'profile.svg',
+  BASE + 'Sande-Ronald-CV.pdf'
 ];
 
 self.addEventListener('install', (event) => {

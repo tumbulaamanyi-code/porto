@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="800" viewBox="0 0 640 800" role="img" aria-labelledby="title desc">
+  <title id="title">Professional portrait placeholder for Sande Ronald</title>
+  <desc id="desc">A stylized professional portrait illustration of an ICT specialist.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3F5A4D"/>
+      <stop offset="100%" stop-color="#24352D"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C08D68"/>
+      <stop offset="100%" stop-color="#A97454"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7F5F1"/>
+      <stop offset="100%" stop-color="#D8DDD5"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="640" height="800" fill="url(#bg)"/>
+  <circle cx="520" cy="120" r="190" fill="#FFFFFF" opacity="0.05"/>
+  <circle cx="80" cy="680" r="240" fill="#FFFFFF" opacity="0.04"/>
+  <path d="M0 560 C160 500 250 545 320 585 C390 545 480 500 640 560 L640 800 L0 800 Z" fill="#2A3C33" opacity="0.55"/>
+
+  <!-- shoulders and clothing -->
+  <path d="M78 800 C92 650 176 592 320 592 C464 592 548 650 562 800 Z" fill="#1E2C25"/>
+  <path d="M232 600 L320 690 L408 600 L440 800 L200 800 Z" fill="url(#shirt)"/>
+  <path d="M292 600 L320 640 L348 600 L340 690 L320 720 L300 690 Z" fill="#5C6B52"/>
+  <path d="M232 600 L320 690 L260 760 L200 800 Z" fill="#FFFFFF" opacity="0.18"/>
+  <path d="M408 600 L320 690 L380 760 L440 800 Z" fill="#FFFFFF" opacity="0.1"/>
+
+  <!-- neck -->
+  <path d="M272 470 L368 470 L368 610 C368 640 272 640 272 610 Z" fill="#A97454"/>
+  <path d="M272 470 L368 470 L368 520 C340 540 300 540 272 520 Z" fill="#8C5D42" opacity="0.55"/>
+
+  <!-- face -->
+  <path d="M228 250 C228 170 266 128 320 128 C374 128 412 170 412 250 L412 360 C412 440 370 500 320 500 C270 500 228 440 228 360 Z" fill="url(#skin)"/>
+  <ellipse cx="226" cy="330" rx="16" ry="26" fill="#A97454"/>
+  <ellipse cx="414" cy="330" rx="16" ry="26" fill="#A97454"/>
+
+  <!-- hair -->
+  <path d="M220 268 C214 170 260 112 320 112 C382 112 428 164 420 268 C402 232 384 214 366 204 C340 226 300 234 270 214 C252 230 236 246 220 268 Z" fill="#1B2620"/>
+  <path d="M232 220 C250 170 288 148 320 148 C352 148 388 170 406 220 C380 198 348 190 320 190 C292 190 258 198 232 220 Z" fill="#2C3E36" opacity="0.9"/>
+
+  <!-- facial details -->
+  <path d="M268 300 Q292 290 312 300" stroke="#2A211C" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <path d="M328 300 Q348 290 372 300" stroke="#2A211C" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <ellipse cx="290" cy="320" rx="9" ry="6" fill="#2A211C"/>
+  <ellipse cx="350" cy="320" rx="9" ry="6" fill="#2A211C"/>
+  <path d="M320 330 L312 372 Q320 380 330 372" stroke="#8C5D42" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path d="M296 410 Q320 426 344 410" stroke="#7A4E3A" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path d="M252 402 C266 470 292 494 320 494 C348 494 374 470 388 402 C370 442 348 458 320 458 C292 458 270 442 252 402 Z" fill="#25332B" opacity="0.28"/>
+
+  <text x="330" y="756" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="22" fill="#F7F5F1" opacity="0.55" letter-spacing="2">SR</text>
+</svg>

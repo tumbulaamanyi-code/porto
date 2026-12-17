@@ -36,7 +36,7 @@ const services = [
   {
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>`,
     title: 'Software Development',
-    desc: 'Custom applications built to solve real problems â€” reliable, maintainable, and easy to use.',
+    desc: 'Custom applications built to solve real problems — reliable, maintainable, and easy to use.',
   },
   {
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>`,
@@ -64,6 +64,14 @@ const skills = [
   'HTML & CSS', 'JavaScript / TypeScript', 'UI/UX Design', 'Responsive Design',
   'Branding & Identity', 'Database Design', 'System Analysis', 'Graphic Tools',
   'Problem Solving', 'Project Planning',
+]
+
+const typedRoles = [
+  'web designer',
+  'software developer',
+  'graphics designer',
+  'systems developer',
+  'ICT problem solver',
 ]
 
 document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
@@ -94,23 +102,25 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
         <div class="hero-copy">
           <p class="eyebrow hero-eyebrow">
             <span class="eyebrow-line" aria-hidden="true"></span>
-            ICT Professional &amp; Creative Technologist
+            Available for new projects
           </p>
           <h1 class="hero-title">
-            Building digital
-            <span class="hero-title-italic">solutions</span>
-            that work beautifully.
+            Hi, I'm <span class="hero-title-name">Sande Ronald.</span><br />
+            I build <span class="hero-title-italic">digital solutions</span> that work beautifully.
           </h1>
           <p class="hero-lead">
-            I'm Sande Ronald â€” I design and build across the digital spectrum, from
-            thoughtful websites and custom software to brand visuals and dependable systems.
+            I'm a <span class="typing-text" id="typing-text">web designer</span><span class="typing-cursor" aria-hidden="true"></span>
+            crafting clear, reliable websites, software, visuals, and systems.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#work">
-              See my work
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            <a class="btn btn-primary" href="${import.meta.env.BASE_URL}Sande-Ronald-CV.pdf" download="Sande-Ronald-CV.pdf">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download CV
             </a>
-            <a class="btn btn-ghost" href="#services">What I do</a>
+            <a class="btn btn-ghost" href="#work">
+              View projects
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
           </div>
           <div class="hero-stats">
             <div class="stat">
@@ -127,31 +137,19 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
             </div>
           </div>
         </div>
-        <div class="hero-visual" aria-hidden="true">
-          <div class="hero-card">
-            <div class="hero-card-top">
-              <span class="dot dot-red"></span>
-              <span class="dot dot-yellow"></span>
-              <span class="dot dot-green"></span>
-              <span class="hero-card-filename">portfolio.ts</span>
-            </div>
-            <div class="hero-card-body">
-              <pre class="code-block"><code><span class="c-k">const</span> <span class="c-n">creator</span> <span class="c-p">=</span> <span class="c-p">{</span>
-  <span class="c-prop">name</span><span class="c-p">:</span> <span class="c-s">"Sande Ronald"</span><span class="c-p">,</span>
-  <span class="c-prop">craft</span><span class="c-p">:</span> <span class="c-p">[</span>
-    <span class="c-s">"Web Design"</span><span class="c-p">,</span>
-    <span class="c-s">"Software Dev"</span><span class="c-p">,</span>
-    <span class="c-s">"Graphics"</span><span class="c-p">,</span>
-    <span class="c-s">"Systems"</span>
-  <span class="c-p">],</span>
-  <span class="c-prop">mission</span><span class="c-p">:</span> <span class="c-s">"Make it work."</span>
-<span class="c-p">};</span>
-
-<span class="c-k">export default</span> <span class="c-n">creator</span><span class="c-p">;</span></code></pre>
-            </div>
-            <div class="hero-card-badge">
-              <span class="badge-dot"></span>
-              Available for projects
+        <div class="hero-visual">
+          <div class="hero-portrait-shell">
+            <div class="hero-portrait">
+              <img src="${import.meta.env.BASE_URL}profile.svg" alt="Professional portrait of Sande Ronald" width="520" height="650" />
+              <div class="hero-portrait-overlay" aria-hidden="true"></div>
+              <div class="hero-portrait-badge">
+                <span class="badge-dot"></span>
+                Open to work
+              </div>
+              <div class="hero-portrait-info">
+                <span class="hero-portrait-role">ICT Professional</span>
+                <span class="hero-portrait-name">Sande Ronald</span>
+              </div>
             </div>
           </div>
           <div class="hero-float hero-float--a">
@@ -178,7 +176,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
         <div class="about-visual reveal">
           <div class="about-photo">
             <div class="about-photo-inner">
-              <div class="about-initials">SR</div>
+              <img src="${import.meta.env.BASE_URL}profile.svg" alt="Sande Ronald" width="480" height="600" class="about-photo-img" />
               <div class="about-photo-caption">
                 <span class="caption-name">Sande Ronald</span>
                 <span class="caption-role">ICT Professional</span>
@@ -196,7 +194,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
           <p class="body-text">
             I'm an ICT professional who loves turning ideas into real, working solutions.
             My journey in technology spans web design, software development, graphics design,
-            and system development â€” giving me a well-rounded perspective on how to bring
+            and system development — giving me a well-rounded perspective on how to bring
             a project to life from concept to finish.
           </p>
           <p class="body-text">
@@ -425,6 +423,51 @@ const observer = new IntersectionObserver(
   { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
 )
 revealElements.forEach((el) => observer.observe(el))
+
+// --- Animated typing text ---
+const typingEl = document.getElementById('typing-text')
+if (typingEl) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    typingEl.textContent = typedRoles[0]
+  } else {
+    let roleIndex = 0
+    let charIndex = 0
+    let deleting = false
+    typingEl.textContent = ''
+
+    const typeStep = () => {
+      const currentRole = typedRoles[roleIndex]
+
+      if (deleting) {
+        charIndex -= 1
+        typingEl.textContent = currentRole.slice(0, charIndex)
+
+        if (charIndex === 0) {
+          deleting = false
+          roleIndex = (roleIndex + 1) % typedRoles.length
+          window.setTimeout(typeStep, 320)
+          return
+        }
+
+        window.setTimeout(typeStep, 45)
+        return
+      }
+
+      charIndex += 1
+      typingEl.textContent = currentRole.slice(0, charIndex)
+
+      if (charIndex === currentRole.length) {
+        deleting = true
+        window.setTimeout(typeStep, 1700)
+        return
+      }
+
+      window.setTimeout(typeStep, 85)
+    }
+
+    window.setTimeout(typeStep, 450)
+  }
+}
 
 // --- PWA service worker registration ---
 if ('serviceWorker' in navigator) {
