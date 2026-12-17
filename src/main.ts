@@ -1,4 +1,4 @@
-import './style.css'
+﻿import './style.css'
 
 const projects = [
   {
@@ -36,7 +36,7 @@ const services = [
   {
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>`,
     title: 'Software Development',
-    desc: 'Custom applications built to solve real problems — reliable, maintainable, and easy to use.',
+    desc: 'Custom applications built to solve real problems â€” reliable, maintainable, and easy to use.',
   },
   {
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>`,
@@ -71,9 +71,9 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
 
   <header class="site-header" id="site-header">
     <nav class="nav container">
-      <a class="brand" href="#home" aria-label="Alex Carter home">
-        <span class="brand-mark" aria-hidden="true">AC</span>
-        <span class="brand-name">Alex Carter</span>
+      <a class="brand" href="#home" aria-label="Sande Ronald home">
+        <span class="brand-mark" aria-hidden="true">SR</span>
+        <span class="brand-name">Sande Ronald</span>
       </a>
       <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
         <span></span><span></span>
@@ -102,7 +102,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
             that work beautifully.
           </h1>
           <p class="hero-lead">
-            I'm Alex Carter — I design and build across the digital spectrum, from
+            I'm Sande Ronald â€” I design and build across the digital spectrum, from
             thoughtful websites and custom software to brand visuals and dependable systems.
           </p>
           <div class="hero-actions">
@@ -137,7 +137,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
             </div>
             <div class="hero-card-body">
               <pre class="code-block"><code><span class="c-k">const</span> <span class="c-n">creator</span> <span class="c-p">=</span> <span class="c-p">{</span>
-  <span class="c-prop">name</span><span class="c-p">:</span> <span class="c-s">"Alex Carter"</span><span class="c-p">,</span>
+  <span class="c-prop">name</span><span class="c-p">:</span> <span class="c-s">"Sande Ronald"</span><span class="c-p">,</span>
   <span class="c-prop">craft</span><span class="c-p">:</span> <span class="c-p">[</span>
     <span class="c-s">"Web Design"</span><span class="c-p">,</span>
     <span class="c-s">"Software Dev"</span><span class="c-p">,</span>
@@ -178,9 +178,9 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
         <div class="about-visual reveal">
           <div class="about-photo">
             <div class="about-photo-inner">
-              <div class="about-initials">AC</div>
+              <div class="about-initials">SR</div>
               <div class="about-photo-caption">
-                <span class="caption-name">Alex Carter</span>
+                <span class="caption-name">Sande Ronald</span>
                 <span class="caption-role">ICT Professional</span>
               </div>
             </div>
@@ -196,7 +196,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
           <p class="body-text">
             I'm an ICT professional who loves turning ideas into real, working solutions.
             My journey in technology spans web design, software development, graphics design,
-            and system development — giving me a well-rounded perspective on how to bring
+            and system development â€” giving me a well-rounded perspective on how to bring
             a project to life from concept to finish.
           </p>
           <p class="body-text">
@@ -210,7 +210,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
                 <path d="M5 28C15 28 18 10 28 12C38 14 30 32 40 28C50 24 55 8 65 14C75 20 68 32 78 28C88 24 95 18 115 20" stroke="#5C6B52" stroke-width="2" stroke-linecap="round"/>
               </svg>
             </div>
-            <span class="signature-label">Alex Carter</span>
+            <span class="signature-label">Sande Ronald</span>
           </div>
         </div>
       </div>
@@ -339,15 +339,15 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
           Let's talk about how I can help.
         </p>
         <div class="contact-actions">
-          <a class="btn btn-primary" href="mailto:alex.carter@example.com">
+          <a class="btn btn-primary" href="mailto:sande.ronald@example.com">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            alex.carter@example.com
+            sande.ronald@example.com
           </a>
         </div>
         <div class="contact-details">
           <div class="contact-detail">
             <span class="contact-detail-label">Email</span>
-            <a class="contact-detail-value" href="mailto:alex.carter@example.com">alex.carter@example.com</a>
+            <a class="contact-detail-value" href="mailto:sande.ronald@example.com">sande.ronald@example.com</a>
           </div>
           <div class="contact-detail">
             <span class="contact-detail-label">Location</span>
@@ -365,9 +365,9 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <span class="brand-mark" aria-hidden="true">AC</span>
+        <span class="brand-mark" aria-hidden="true">SR</span>
         <div>
-          <p class="footer-name">Alex Carter</p>
+          <p class="footer-name">Sande Ronald</p>
           <p class="footer-tagline">Design. Develop. Deliver.</p>
         </div>
       </div>
@@ -377,7 +377,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
         <a href="#work">Work</a>
         <a href="#contact">Contact</a>
       </div>
-      <p class="footer-copy">&copy; ${new Date().getFullYear()} Alex Carter. Crafted with care.</p>
+      <p class="footer-copy">&copy; ${new Date().getFullYear()} Sande Ronald. Crafted with care.</p>
     </div>
   </footer>
 `
@@ -435,3 +435,4 @@ if ('serviceWorker' in navigator) {
     })
   })
 }
+

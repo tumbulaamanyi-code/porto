@@ -1,7 +1,7 @@
-{
-  "name": "Alex Carter — ICT Portfolio",
-  "short_name": "AC Portfolio",
-  "description": "Portfolio of Alex Carter — ICT professional specializing in web design, software development, graphics design, and system development.",
+﻿{
+  "name": "SANDE RONALD â€” ICT Portfolio",
+  "short_name": "SR Portfolio",
+  "description": "Portfolio of SANDE RONALD â€” ICT professional specializing in web design, software development, graphics design, and system development.",
   "start_url": "/porto/",
   "scope": "/porto/",
   "display": "standalone",
@@ -29,3 +29,4 @@
     }
   ]
 }
+
