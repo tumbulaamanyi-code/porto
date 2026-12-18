@@ -395,15 +395,18 @@ const contactSection = `
       <h2 class="contact-title">Let's build something <span class="title-italic">great together.</span></h2>
       <p class="contact-lead">Have a project in mind, or just want to say hello? I'd love to hear from you. Let's talk about how I can help.</p>
       <div class="contact-actions">
-        <a class="btn btn-primary" href="mailto:sande.ronald@example.com">
+        <a class="btn btn-primary" href="mailto:sanderonald456@gmail.com">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          sande.ronald@example.com
+          Email me
         </a>
         <a class="btn btn-ghost" href="${base}Sande-Ronald-CV.pdf" download="Sande-Ronald-CV.pdf">Download CV</a>
       </div>
       <div class="contact-details">
-        <div class="contact-detail"><span class="contact-detail-label">Email</span><a class="contact-detail-value" href="mailto:sande.ronald@example.com">sande.ronald@example.com</a></div>
-        <div class="contact-detail"><span class="contact-detail-label">Location</span><span class="contact-detail-value">Available worldwide</span></div>
+        <div class="contact-detail"><span class="contact-detail-label">Email</span><a class="contact-detail-value" href="mailto:sanderonald456@gmail.com">sanderonald456@gmail.com</a></div>
+        <div class="contact-detail"><span class="contact-detail-label">Email</span><a class="contact-detail-value" href="mailto:tumbulaamanyi@gmail.com">tumbulaamanyi@gmail.com</a></div>
+        <div class="contact-detail"><span class="contact-detail-label">Email</span><a class="contact-detail-value" href="mailto:pythonking456@gmail.com">pythonking456@gmail.com</a></div>
+        <div class="contact-detail"><span class="contact-detail-label">WhatsApp</span><a class="contact-detail-value" href="https://wa.me/256775390691">256775390691</a></div>
+        <div class="contact-detail"><span class="contact-detail-label">Tel</span><a class="contact-detail-value" href="tel:256742983330">256742983330</a></div>
         <div class="contact-detail"><span class="contact-detail-label">Availability</span><span class="contact-detail-value"><span class="avail-dot"></span>Open to opportunities</span></div>
       </div>
     </div>
@@ -436,7 +439,7 @@ const pages: Record<PageKey, string> = {
   projects: pageHero('projects', `<a class="btn btn-primary" href="${base}contact.html">Build something ${iconArrow}</a><a class="btn btn-ghost" href="${base}skills.html">View skills</a>`) + projectsSection,
   skills: pageHero('skills', `<a class="btn btn-primary" href="${base}projects.html">See projects ${iconArrow}</a><a class="btn btn-ghost" href="${base}contact.html">Hire me</a>`) + skillsSection,
   experience: pageHero('experience', `<a class="btn btn-primary" href="${base}contact.html">Get in touch ${iconArrow}</a><a class="btn btn-ghost" href="${base}about.html">About me</a>`) + experienceSection,
-  contact: pageHero('contact', `<a class="btn btn-primary" href="mailto:sande.ronald@example.com">Email me ${iconArrow}</a><a class="btn btn-ghost" href="${base}Sande-Ronald-CV.pdf" download="Sande-Ronald-CV.pdf">Download CV</a>`) + contactSection,
+  contact: pageHero('contact', `<a class="btn btn-primary" href="mailto:sanderonald456@gmail.com">Email me ${iconArrow}</a><a class="btn btn-ghost" href="${base}Sande-Ronald-CV.pdf" download="Sande-Ronald-CV.pdf">Download CV</a>`) + contactSection,
 }
 
 document.querySelector<HTMLDivElement>('#app')!.innerHTML = `${header}<main id="main">${pages[page] || pages.home}</main>${footer}`

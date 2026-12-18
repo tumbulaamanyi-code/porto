@@ -1,12 +1,12 @@
 ﻿{
-  "name": "SANDE RONALD â€” ICT Portfolio",
+  "name": "Sande Ronald — ICT Portfolio",
   "short_name": "SR Portfolio",
-  "description": "Portfolio of SANDE RONALD â€” ICT professional specializing in web design, software development, graphics design, and system development.",
+  "description": "Portfolio of Sande Ronald — ICT professional specializing in web design, software development, graphics design, and system development.",
   "start_url": "/porto/",
   "scope": "/porto/",
   "display": "standalone",
-  "background_color": "#F7F5F1",
-  "theme_color": "#5C6B52",
+  "background_color": "#020A1E",
+  "theme_color": "#00BFFF",
   "orientation": "any",
   "icons": [
     {
@@ -29,4 +29,3 @@
     }
   ]
 }
-

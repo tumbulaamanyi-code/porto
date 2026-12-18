@@ -1,11 +1,18 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="favTitle">
+  <title id="favTitle">SR</title>
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#3F5A4D"/>
-      <stop offset="100%" stop-color="#2C3E36"/>
+    <linearGradient id="fgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E0F7FF"/>
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="100%" stop-color="#0066FF"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="14" fill="url(#g)"/>
-  <rect x="7" y="7" width="50" height="50" rx="10" fill="none" stroke="#F7F5F1" stroke-opacity="0.18"/>
-  <text x="32" y="37" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="700" fill="#F7F5F1" letter-spacing="1">SR</text>
+  <circle cx="256" cy="256" r="256" fill="#020A1E"/>
+  <circle cx="256" cy="256" r="244" fill="none" stroke="#0A132B" stroke-width="12"/>
+  <circle cx="256" cy="256" r="232" fill="none" stroke="url(#ringGrad)" stroke-width="10"/>
+  <circle cx="256" cy="256" r="208" fill="none" stroke="#39FF14" stroke-width="6" opacity="0.9"/>
+  <text x="256" y="300" font-family="Georgia, 'Times New Roman', serif" font-size="110" font-weight="700" fill="url(#fgGrad)" text-anchor="middle" letter-spacing="-8">SR</text>
 </svg>
