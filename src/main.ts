@@ -1,5 +1,20 @@
 ﻿import './style.css'
 
+type PageKey = 'home' | 'about' | 'services' | 'projects' | 'skills' | 'experience' | 'contact'
+
+const page = (document.body.dataset.page as PageKey) || 'home'
+const base = import.meta.env.BASE_URL
+
+const navItems: { key: PageKey; label: string; href: string }[] = [
+  { key: 'home', label: 'Home', href: `${base}` },
+  { key: 'about', label: 'About', href: `${base}about.html` },
+  { key: 'services', label: 'Services', href: `${base}services.html` },
+  { key: 'projects', label: 'Projects', href: `${base}projects.html` },
+  { key: 'skills', label: 'Skills', href: `${base}skills.html` },
+  { key: 'experience', label: 'Experience', href: `${base}experience.html` },
+  { key: 'contact', label: 'Contact', href: `${base}contact.html` },
+]
+
 const projects = [
   {
     tag: 'Web Design',
@@ -60,306 +75,80 @@ const services = [
   },
 ]
 
-const skills = [
-  'HTML & CSS', 'JavaScript / TypeScript', 'UI/UX Design', 'Responsive Design',
-  'Branding & Identity', 'Database Design', 'System Analysis', 'Graphic Tools',
-  'Problem Solving', 'Project Planning',
+const technicalSkills = [
+  { icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 8 4 12 8 16"/><polyline points="16 8 20 12 16 16"/><line x1="14" y1="4" x2="10" y2="20"/></svg>`, category: 'Frontend', title: 'JavaScript', desc: 'Interactive interfaces, clean logic, and dependable client-side behavior.', tags: ['ES6+', 'DOM', 'TypeScript'], level: 'Advanced', value: 90 },
+  { icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-30 12 12)"/></svg>`, category: 'Frontend', title: 'React and Next.js', desc: 'Component-driven apps with routing, server rendering, and a scalable structure.', tags: ['React', 'Next.js', 'Components'], level: 'Proficient', value: 85 },
+  { icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="9" x2="9" y2="20"/></svg>`, category: 'Frontend', title: 'HTML and CSS', desc: 'Semantic markup and responsive styling that works cleanly across every screen.', tags: ['Semantic HTML', 'Flexbox', 'Grid'], level: 'Advanced', value: 95 },
+  { icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg>`, category: 'Backend', title: 'Node.js and Express', desc: 'REST APIs and server-side services built for performance and maintainability.', tags: ['Node.js', 'Express', 'REST APIs'], level: 'Proficient', value: 82 },
+  { icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>`, category: 'Programming', title: 'Python', desc: 'Practical scripting, automation, and problem-solving across everyday tasks.', tags: ['Scripts', 'Automation', 'Data'], level: 'Confident', value: 78 },
+  { icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12v7c0 1.66 3.58 3 8 3s8-1.34 8-3v-7"/></svg>`, category: 'Data', title: 'SQL and Supabase', desc: 'Relational data modeling, queries, and backend services with Supabase.', tags: ['SQL', 'Supabase', 'Postgres'], level: 'Proficient', value: 80 },
+  { icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`, category: 'Security', title: 'Cybersecurity', desc: 'Security-minded development, safe practices, and protection of user data.', tags: ['Secure coding', 'Auth', 'Best practices'], level: 'Confident', value: 72 },
 ]
 
-const typedRoles = [
-  'web designer',
-  'software developer',
-  'graphics designer',
-  'systems developer',
-  'ICT problem solver',
+const typedRoles = ['web designer', 'software developer', 'graphics designer', 'systems developer', 'ICT problem solver']
+
+const experience = [
+  { period: '2024 — Present', role: 'Freelance ICT Professional', place: 'Independent', desc: 'Designing and building websites, software tools, graphics, and systems for clients with a focus on clarity, reliability, and real-world impact.' },
+  { period: '2023 — 2024', role: 'Web & Systems Projects', place: 'Project-based', desc: 'Delivered responsive websites and practical management systems, handling everything from planning and UI to deployment and support.' },
+  { period: '2022 — 2023', role: 'Graphics & Digital Support', place: 'Community & clients', desc: 'Created brand visuals and provided hands-on IT support, helping people and small teams communicate clearly and work smoothly.' },
 ]
 
-document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
+const pageMeta: Record<PageKey, { title: string; eyebrow: string; heading: string; accent: string; lead: string }> = {
+  home: { title: 'Home', eyebrow: 'Sande Ronald — ICT Professional', heading: 'Building digital <span class="title-italic">solutions</span> that work beautifully.', accent: '', lead: '' },
+  about: { title: 'About', eyebrow: 'About me', heading: 'A curious mind with a <span class="title-italic">passion for building.</span>', accent: '', lead: 'I turn ideas into practical digital solutions — blending design, code, and systems thinking to make technology feel simple and useful.' },
+  services: { title: 'Services', eyebrow: 'What I do', heading: 'Services built around <span class="title-italic">your needs.</span>', accent: '', lead: 'From a single graphic to a complete system, I offer a range of ICT services to help you grow with confidence.' },
+  projects: { title: 'Projects', eyebrow: 'Selected work', heading: 'Projects that bring ideas <span class="title-italic">to life.</span>', accent: '', lead: 'A selection of work that reflects my range across web, software, graphics, and systems development.' },
+  skills: { title: 'Skills', eyebrow: 'Technical skills', heading: 'A dashboard of the <span class="title-italic">tools I work with.</span>', accent: '', lead: 'From responsive interfaces to secure back-end systems, these are the technologies I use to build reliable digital products.' },
+  experience: { title: 'Experience', eyebrow: 'My journey', heading: 'Experience shaped by <span class="title-italic">real work.</span>', accent: '', lead: 'A practical path through design, development, and IT support — learning by building and delivering for real needs.' },
+  contact: { title: 'Contact', eyebrow: 'Get in touch', heading: "Let's build something <span class=\"title-italic\">great together.</span>", accent: '', lead: "Have a project in mind, or just want to say hello? I'd love to hear from you." },
+}
+
+const motionGraphic = `
+  <div class="page-hero-art" aria-hidden="true">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="orb orb-c"></div>
+    <svg class="hero-lines" viewBox="0 0 520 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="260" cy="260" r="110" stroke="rgba(92,107,82,0.35)" />
+      <circle cx="260" cy="260" r="170" stroke="rgba(92,107,82,0.22)" />
+      <circle cx="260" cy="260" r="235" stroke="rgba(92,107,82,0.14)" />
+      <path d="M25 260H495M260 25V495" stroke="rgba(92,107,82,0.12)" />
+      <path d="M95 95L425 425M425 95L95 425" stroke="rgba(92,107,82,0.08)" />
+      <circle class="orbit-dot orbit-dot-a" cx="260" cy="90" r="6" fill="#7FA06E" />
+      <circle class="orbit-dot orbit-dot-b" cx="430" cy="260" r="5" fill="#5C6B52" />
+      <circle class="orbit-dot orbit-dot-c" cx="120" cy="360" r="4" fill="#A8B89A" />
+    </svg>
+    <div class="float-card float-card-a"><span class="float-card-label">Focus</span><strong>Quality</strong></div>
+    <div class="float-card float-card-b"><span class="float-card-label">Approach</span><strong>Design + Code</strong></div>
+  </div>
+`
+const iconArrow = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`
+
+const navLink = (item: { key: PageKey; label: string; href: string }) => {
+  const active = item.key === page
+  return `<a href="${item.href}" class="nav-link${active ? ' is-active' : ''}"${active ? ' aria-current="page"' : ''}>${item.label}</a>`
+}
+
+const header = `
   <a class="skip-link" href="#main">Skip to content</a>
-
   <header class="site-header" id="site-header">
     <nav class="nav container">
-      <a class="brand" href="#home" aria-label="Sande Ronald home">
+      <a class="brand" href="${base}" aria-label="Sande Ronald home">
         <span class="brand-mark" aria-hidden="true">SR</span>
         <span class="brand-name">Sande Ronald</span>
       </a>
       <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
-        <span></span><span></span>
+        <span></span><span></span><span></span>
       </button>
       <div class="nav-links" id="nav-links">
-        <a href="#about" class="nav-link">About</a>
-        <a href="#services" class="nav-link">Services</a>
-        <a href="#work" class="nav-link">Work</a>
-        <a href="#contact" class="nav-link nav-link--pill">Let's talk</a>
+        ${navItems.map(navLink).join('')}
+        <a href="${base}contact.html" class="nav-link nav-link--pill${page === 'contact' ? ' is-active' : ''}">Let's talk</a>
       </div>
     </nav>
   </header>
+`
 
-  <main id="main">
-    <!-- HERO -->
-    <section class="hero" id="home">
-      <div class="container hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow hero-eyebrow">
-            <span class="eyebrow-line" aria-hidden="true"></span>
-            Available for new projects
-          </p>
-          <h1 class="hero-title">
-            Hi, I'm <span class="hero-title-name">Sande Ronald.</span><br />
-            I build <span class="hero-title-italic">digital solutions</span> that work beautifully.
-          </h1>
-          <p class="hero-lead">
-            I'm a <span class="typing-text" id="typing-text">web designer</span><span class="typing-cursor" aria-hidden="true"></span>
-            crafting clear, reliable websites, software, visuals, and systems.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="${import.meta.env.BASE_URL}Sande-Ronald-CV.pdf" download="Sande-Ronald-CV.pdf">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Download CV
-            </a>
-            <a class="btn btn-ghost" href="#work">
-              View projects
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </a>
-          </div>
-          <div class="hero-stats">
-            <div class="stat">
-              <span class="stat-num">5+</span>
-              <span class="stat-label">Service areas</span>
-            </div>
-            <div class="stat">
-              <span class="stat-num">10+</span>
-              <span class="stat-label">Projects delivered</span>
-            </div>
-            <div class="stat">
-              <span class="stat-num">100%</span>
-              <span class="stat-label">Commitment</span>
-            </div>
-          </div>
-        </div>
-        <div class="hero-visual">
-          <div class="hero-portrait-shell">
-            <div class="hero-portrait">
-              <img src="${import.meta.env.BASE_URL}profile.svg" alt="Professional portrait of Sande Ronald" width="520" height="650" />
-              <div class="hero-portrait-overlay" aria-hidden="true"></div>
-              <div class="hero-portrait-badge">
-                <span class="badge-dot"></span>
-                Open to work
-              </div>
-              <div class="hero-portrait-info">
-                <span class="hero-portrait-role">ICT Professional</span>
-                <span class="hero-portrait-name">Sande Ronald</span>
-              </div>
-            </div>
-          </div>
-          <div class="hero-float hero-float--a">
-            <span class="float-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            </span>
-            <span>Design + Code</span>
-          </div>
-          <div class="hero-float hero-float--b">
-            <span class="float-label">Focus</span>
-            <span class="float-value">Quality &amp; clarity</span>
-          </div>
-        </div>
-      </div>
-      <a class="scroll-hint" href="#about" aria-label="Scroll to about section">
-        <span class="scroll-hint-line"></span>
-        <span class="scroll-hint-text">Scroll</span>
-      </a>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="section section-about" id="about">
-      <div class="container about-grid">
-        <div class="about-visual reveal">
-          <div class="about-photo">
-            <div class="about-photo-inner">
-              <img src="${import.meta.env.BASE_URL}profile.svg" alt="Sande Ronald" width="480" height="600" class="about-photo-img" />
-              <div class="about-photo-caption">
-                <span class="caption-name">Sande Ronald</span>
-                <span class="caption-role">ICT Professional</span>
-              </div>
-            </div>
-            <div class="about-photo-note">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span>Based locally, working globally</span>
-            </div>
-          </div>
-        </div>
-        <div class="about-copy reveal">
-          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>About me</p>
-          <h2 class="section-title">A curious mind with a <span class="title-italic">passion for building.</span></h2>
-          <p class="body-text">
-            I'm an ICT professional who loves turning ideas into real, working solutions.
-            My journey in technology spans web design, software development, graphics design,
-            and system development — giving me a well-rounded perspective on how to bring
-            a project to life from concept to finish.
-          </p>
-          <p class="body-text">
-            I believe good technology should feel simple. Whether it's a website, an app,
-            a visual identity, or a full system, I focus on work that's clear, reliable,
-            and built with care.
-          </p>
-          <div class="about-signature">
-            <div class="signature-mark" aria-hidden="true">
-              <svg viewBox="0 0 120 40" width="120" height="40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M5 28C15 28 18 10 28 12C38 14 30 32 40 28C50 24 55 8 65 14C75 20 68 32 78 28C88 24 95 18 115 20" stroke="#5C6B52" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <span class="signature-label">Sande Ronald</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SERVICES -->
-    <section class="section section-services" id="services">
-      <div class="container">
-        <div class="section-heading section-heading--row reveal">
-          <div>
-            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>What I do</p>
-            <h2 class="section-title">Services built around <span class="title-italic">your needs.</span></h2>
-          </div>
-          <p class="section-lead">From a single graphic to a complete system, I offer a range of ICT services to help you grow.</p>
-        </div>
-        <div class="services-grid">
-          ${services
-            .map(
-              (s, i) => `
-            <article class="service-card reveal" style="--delay: ${i * 0.05}s">
-              <div class="service-icon">${s.icon}</div>
-              <h3 class="service-title">${s.title}</h3>
-              <p class="service-desc">${s.desc}</p>
-            </article>
-          `,
-            )
-            .join('')}
-        </div>
-      </div>
-    </section>
-
-    <!-- WORK -->
-    <section class="section section-work" id="work">
-      <div class="container">
-        <div class="section-heading section-heading--row reveal">
-          <div>
-            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Selected work</p>
-            <h2 class="section-title">A few things I've <span class="title-italic">brought to life.</span></h2>
-          </div>
-          <p class="section-lead">A small selection of projects that reflect the range of what I do.</p>
-        </div>
-        <div class="work-grid">
-          ${projects
-            .map(
-              (p, i) => `
-            <article class="work-card reveal" style="--delay: ${i * 0.06}s">
-              <div class="work-visual" style="background-color: ${p.color};">
-                <div class="work-visual-inner">
-                  <span class="work-index">0${i + 1}</span>
-                  <div class="work-mockup">
-                    <div class="work-mockup-bar">
-                      <span></span><span></span><span></span>
-                    </div>
-                    <div class="work-mockup-body">
-                      <div class="wm-line wm-line--title"></div>
-                      <div class="wm-line wm-line--mid"></div>
-                      <div class="wm-line wm-line--short"></div>
-                      <div class="wm-block"></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="work-meta">
-                <p class="work-tag">${p.tag}</p>
-                <h3 class="work-title">${p.title}</h3>
-                <p class="work-desc">${p.desc}</p>
-              </div>
-            </article>
-          `,
-            )
-            .join('')}
-        </div>
-      </div>
-    </section>
-
-    <!-- SKILLS / APPROACH -->
-    <section class="section section-skills">
-      <div class="container skills-grid">
-        <div class="skills-copy reveal">
-          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Skills &amp; tools</p>
-          <h2 class="section-title">The toolkit behind <span class="title-italic">the work.</span></h2>
-          <p class="body-text">
-            I bring together a mix of technical and creative skills, so I can handle
-            a project from the big picture down to the small details.
-          </p>
-          <div class="skills-list">
-            ${skills.map((s) => `<span class="skill-pill">${s}</span>`).join('')}
-          </div>
-        </div>
-        <div class="approach reveal">
-          <p class="approach-label">How I work</p>
-          <ol class="approach-list">
-            <li class="approach-item">
-              <span class="approach-num">01</span>
-              <div>
-                <h3 class="approach-title">Listen &amp; understand</h3>
-                <p class="approach-desc">Every good project starts with understanding your goals and the people you're serving.</p>
-              </div>
-            </li>
-            <li class="approach-item">
-              <span class="approach-num">02</span>
-              <div>
-                <h3 class="approach-title">Design &amp; build</h3>
-                <p class="approach-desc">I craft the solution with care, keeping things clear, functional, and visually considered.</p>
-              </div>
-            </li>
-            <li class="approach-item">
-              <span class="approach-num">03</span>
-              <div>
-                <h3 class="approach-title">Refine &amp; deliver</h3>
-                <p class="approach-desc">I test, polish, and hand over something reliable that you're proud to use.</p>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT / CTA -->
-    <section class="section section-contact" id="contact">
-      <div class="container contact-inner reveal">
-        <p class="eyebrow eyebrow--center"><span class="eyebrow-line" aria-hidden="true"></span>Get in touch<span class="eyebrow-line" aria-hidden="true"></span></p>
-        <h2 class="contact-title">Let's build something <span class="title-italic">great together.</span></h2>
-        <p class="contact-lead">
-          Have a project in mind, or just want to say hello? I'd love to hear from you.
-          Let's talk about how I can help.
-        </p>
-        <div class="contact-actions">
-          <a class="btn btn-primary" href="mailto:sande.ronald@example.com">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            sande.ronald@example.com
-          </a>
-        </div>
-        <div class="contact-details">
-          <div class="contact-detail">
-            <span class="contact-detail-label">Email</span>
-            <a class="contact-detail-value" href="mailto:sande.ronald@example.com">sande.ronald@example.com</a>
-          </div>
-          <div class="contact-detail">
-            <span class="contact-detail-label">Location</span>
-            <span class="contact-detail-value">Available worldwide</span>
-          </div>
-          <div class="contact-detail">
-            <span class="contact-detail-label">Availability</span>
-            <span class="contact-detail-value"><span class="avail-dot"></span>Open to opportunities</span>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
+const footer = `
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
@@ -370,61 +159,327 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
         </div>
       </div>
       <div class="footer-links">
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#work">Work</a>
-        <a href="#contact">Contact</a>
+        ${navItems.map((n) => `<a href="${n.href}"${n.key === page ? ' aria-current="page"' : ''}>${n.label}</a>`).join('')}
       </div>
       <p class="footer-copy">&copy; ${new Date().getFullYear()} Sande Ronald. Crafted with care.</p>
     </div>
   </footer>
 `
 
+const pageHero = (key: PageKey, extraActions = '') => {
+  const m = pageMeta[key]
+  return `
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <div class="page-hero-copy">
+          <p class="eyebrow hero-eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>${m.eyebrow}</p>
+          <h1 class="hero-title">${m.heading}</h1>
+          <p class="hero-lead">${m.lead}</p>
+          <div class="hero-actions">${extraActions}</div>
+        </div>
+        ${motionGraphic}
+      </div>
+      <a class="scroll-hint" href="#content" aria-label="Scroll to content">
+        <span class="scroll-hint-line"></span>
+        <span class="scroll-hint-text">Scroll</span>
+      </a>
+    </section>
+  `
+}
+
+const homeHero = `
+  <section class="hero" id="home">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow hero-eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Available for new projects</p>
+        <h1 class="hero-title">Hi, I'm <span class="hero-title-name">Sande Ronald.</span><br />I build <span class="hero-title-italic">digital solutions</span> that work beautifully.</h1>
+        <p class="hero-lead">I'm a <span class="typing-text" id="typing-text">web designer</span><span class="typing-cursor" aria-hidden="true"></span> crafting clear, reliable websites, software, visuals, and systems.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="${base}Sande-Ronald-CV.pdf" download="Sande-Ronald-CV.pdf">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download CV
+          </a>
+          <a class="btn btn-ghost" href="${base}projects.html">View projects ${iconArrow}</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-num">5+</span><span class="stat-label">Service areas</span></div>
+          <div class="stat"><span class="stat-num">10+</span><span class="stat-label">Projects delivered</span></div>
+          <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Commitment</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-portrait-shell">
+          <div class="hero-portrait">
+            <img src="${base}profile.svg" alt="Professional portrait of Sande Ronald" width="520" height="650" />
+            <div class="hero-portrait-overlay" aria-hidden="true"></div>
+            <div class="hero-portrait-badge"><span class="badge-dot"></span>Open to work</div>
+            <div class="hero-portrait-info"><span class="hero-portrait-role">ICT Professional</span><span class="hero-portrait-name">Sande Ronald</span></div>
+          </div>
+        </div>
+        <div class="hero-float hero-float--a"><span class="float-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span><span>Design + Code</span></div>
+        <div class="hero-float hero-float--b"><span class="float-label">Focus</span><span class="float-value">Quality &amp; clarity</span></div>
+        <div class="hero-orbit-ring" aria-hidden="true"><span class="orbit-dot orbit-dot-a"></span><span class="orbit-dot orbit-dot-b"></span></div>
+      </div>
+    </div>
+    <a class="scroll-hint" href="#content" aria-label="Scroll to content">
+      <span class="scroll-hint-line"></span>
+      <span class="scroll-hint-text">Scroll</span>
+    </a>
+  </section>
+`
+const servicesSection = `
+  <section class="section section-services" id="content">
+    <div class="container">
+      <div class="section-heading section-heading--row reveal">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>What I do</p>
+          <h2 class="section-title">Services built around <span class="title-italic">your needs.</span></h2>
+        </div>
+        <p class="section-lead">From a single graphic to a complete system, I offer a range of ICT services to help you grow.</p>
+      </div>
+      <div class="services-grid">
+        ${services.map((s, i) => `
+          <article class="service-card reveal" style="--delay:${i * 0.05}s">
+            <div class="service-icon">${s.icon}</div>
+            <h3 class="service-title">${s.title}</h3>
+            <p class="service-desc">${s.desc}</p>
+          </article>`).join('')}
+      </div>
+    </div>
+  </section>
+`
+
+const projectsSection = `
+  <section class="section section-work" id="content">
+    <div class="container">
+      <div class="section-heading section-heading--row reveal">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Selected work</p>
+          <h2 class="section-title">A few things I've <span class="title-italic">brought to life.</span></h2>
+        </div>
+        <p class="section-lead">A small selection of projects that reflect the range of what I do.</p>
+      </div>
+      <div class="work-grid">
+        ${projects.map((p, i) => `
+          <article class="work-card reveal" style="--delay:${i * 0.06}s">
+            <div class="work-visual" style="background-color:${p.color};">
+              <div class="work-visual-inner">
+                <span class="work-index">0${i + 1}</span>
+                <div class="work-mockup">
+                  <div class="work-mockup-bar"><span></span><span></span><span></span></div>
+                  <div class="work-mockup-body">
+                    <div class="wm-line wm-line--title"></div>
+                    <div class="wm-line wm-line--mid"></div>
+                    <div class="wm-line wm-line--short"></div>
+                    <div class="wm-block"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="work-meta">
+              <p class="work-tag">${p.tag}</p>
+              <h3 class="work-title">${p.title}</h3>
+              <p class="work-desc">${p.desc}</p>
+            </div>
+          </article>`).join('')}
+      </div>
+    </div>
+  </section>
+`
+
+const aboutSection = `
+  <section class="section section-about" id="content">
+    <div class="container about-grid">
+      <div class="about-visual reveal">
+        <div class="about-photo">
+          <div class="about-photo-inner">
+            <img src="${base}profile.svg" alt="Sande Ronald" width="480" height="600" class="about-photo-img" />
+            <div class="about-photo-caption">
+              <span class="caption-name">Sande Ronald</span>
+              <span class="caption-role">ICT Professional</span>
+            </div>
+          </div>
+          <div class="about-photo-note">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Based locally, working globally</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-copy reveal">
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>About me</p>
+        <h2 class="section-title">A curious mind with a <span class="title-italic">passion for building.</span></h2>
+        <p class="body-text">I'm an ICT professional who loves turning ideas into real, working solutions. My journey in technology spans web design, software development, graphics design, and system development — giving me a well-rounded perspective on how to bring a project to life from concept to finish.</p>
+        <p class="body-text">I believe good technology should feel simple. Whether it's a website, an app, a visual identity, or a full system, I focus on work that's clear, reliable, and built with care.</p>
+        <div class="about-signature">
+          <div class="signature-mark" aria-hidden="true">
+            <svg viewBox="0 0 120 40" width="120" height="40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 28C15 28 18 10 28 12C38 14 30 32 40 28C50 24 55 8 65 14C75 20 68 32 78 28C88 24 95 18 115 20" stroke="#5C6B52" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <span class="signature-label">Sande Ronald</span>
+        </div>
+      </div>
+    </div>
+  </section>
+`
+const skillsSection = `
+  <section class="section section-tech" id="content">
+    <div class="container">
+      <div class="section-heading section-heading--row reveal">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Technical skills</p>
+          <h2 class="section-title">A dashboard of the <span class="title-italic">tools I work with.</span></h2>
+        </div>
+        <p class="section-lead">From responsive interfaces to secure back-end systems, these are the technologies I use to build reliable digital products.</p>
+      </div>
+
+      <div class="tech-dashboard reveal">
+        <div class="tech-dashboard-head">
+          <div class="tech-dashboard-title"><span class="tech-dot" aria-hidden="true"></span>Core stack overview</div>
+          <div class="tech-dashboard-meta">Updated 2026 &middot; Always learning</div>
+        </div>
+        <div class="tech-grid">
+          ${technicalSkills.map((skill, i) => `
+            <article class="tech-card">
+              <div class="tech-card-top">
+                <span class="tech-icon">${skill.icon}</span>
+                <span class="tech-category">${skill.category}</span>
+              </div>
+              <h3 class="tech-title">${skill.title}</h3>
+              <p class="tech-desc">${skill.desc}</p>
+              <div class="tech-tags">${skill.tags.map((tag) => `<span class="tech-tag">${tag}</span>`).join('')}</div>
+              <div class="tech-meter">
+                <div class="tech-meter-label"><span>Proficiency</span><span>${skill.level}</span></div>
+                <div class="tech-progress" role="img" aria-label="${skill.level} in ${skill.title}">
+                  <span style="--level:${skill.value}%; --delay:${i * 0.05}s"></span>
+                </div>
+              </div>
+            </article>`).join('')}
+        </div>
+      </div>
+
+      <div class="tech-footnote reveal">
+        <p>Always learning, always building. I adapt the stack to the problem, not the other way around.</p>
+        <div class="tech-legend"><span aria-hidden="true"></span>Core technical toolkit</div>
+      </div>
+    </div>
+  </section>
+`
+
+const experienceSection = `
+  <section class="section section-experience" id="content">
+    <div class="container">
+      <div class="section-heading reveal">
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Experience</p>
+        <h2 class="section-title">A journey of <span class="title-italic">hands-on growth.</span></h2>
+        <p class="section-lead">Practical experience built through real projects, problem-solving, and continuous learning.</p>
+      </div>
+      <div class="timeline">
+        ${experience.map((item, i) => `
+          <article class="timeline-item reveal" style="--delay:${i * 0.06}s">
+            <div class="timeline-marker"><span class="timeline-dot"></span>${i < experience.length - 1 ? '<span class="timeline-line"></span>' : ''}</div>
+            <div class="timeline-content">
+              <p class="timeline-period">${item.period}</p>
+              <h3 class="timeline-role">${item.role}</h3>
+              <p class="timeline-place">${item.place}</p>
+              <p class="timeline-desc">${item.desc}</p>
+            </div>
+          </article>`).join('')}
+      </div>
+    </div>
+  </section>
+`
+
+const contactSection = `
+  <section class="section section-contact" id="content">
+    <div class="container contact-inner reveal">
+      <p class="eyebrow eyebrow--center"><span class="eyebrow-line" aria-hidden="true"></span>Get in touch<span class="eyebrow-line" aria-hidden="true"></span></p>
+      <h2 class="contact-title">Let's build something <span class="title-italic">great together.</span></h2>
+      <p class="contact-lead">Have a project in mind, or just want to say hello? I'd love to hear from you. Let's talk about how I can help.</p>
+      <div class="contact-actions">
+        <a class="btn btn-primary" href="mailto:sande.ronald@example.com">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          sande.ronald@example.com
+        </a>
+        <a class="btn btn-ghost" href="${base}Sande-Ronald-CV.pdf" download="Sande-Ronald-CV.pdf">Download CV</a>
+      </div>
+      <div class="contact-details">
+        <div class="contact-detail"><span class="contact-detail-label">Email</span><a class="contact-detail-value" href="mailto:sande.ronald@example.com">sande.ronald@example.com</a></div>
+        <div class="contact-detail"><span class="contact-detail-label">Location</span><span class="contact-detail-value">Available worldwide</span></div>
+        <div class="contact-detail"><span class="contact-detail-label">Availability</span><span class="contact-detail-value"><span class="avail-dot"></span>Open to opportunities</span></div>
+      </div>
+    </div>
+  </section>
+`
+const homeOverview = `
+  <section class="section section-home-links" id="content">
+    <div class="container">
+      <div class="section-heading reveal">
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Explore</p>
+        <h2 class="section-title">Everything you need to know, <span class="title-italic">in one place.</span></h2>
+        <p class="section-lead">Browse my services, projects, technical skills, and experience — each on its own page.</p>
+      </div>
+      <div class="home-cards">
+        <a class="home-card reveal" href="${base}about.html"><span class="home-card-num">01</span><h3 class="home-card-title">About</h3><p class="home-card-desc">Who I am and how I approach technology.</p><span class="home-card-arrow">${iconArrow}</span></a>
+        <a class="home-card reveal" style="--delay:.05s" href="${base}services.html"><span class="home-card-num">02</span><h3 class="home-card-title">Services</h3><p class="home-card-desc">Web, software, graphics, systems, and more.</p><span class="home-card-arrow">${iconArrow}</span></a>
+        <a class="home-card reveal" style="--delay:.1s" href="${base}projects.html"><span class="home-card-num">03</span><h3 class="home-card-title">Projects</h3><p class="home-card-desc">Selected work that brings ideas to life.</p><span class="home-card-arrow">${iconArrow}</span></a>
+        <a class="home-card reveal" style="--delay:.15s" href="${base}skills.html"><span class="home-card-num">04</span><h3 class="home-card-title">Skills</h3><p class="home-card-desc">A technical dashboard of my core stack.</p><span class="home-card-arrow">${iconArrow}</span></a>
+        <a class="home-card reveal" style="--delay:.2s" href="${base}experience.html"><span class="home-card-num">05</span><h3 class="home-card-title">Experience</h3><p class="home-card-desc">A practical journey of hands-on growth.</p><span class="home-card-arrow">${iconArrow}</span></a>
+        <a class="home-card reveal" style="--delay:.25s" href="${base}contact.html"><span class="home-card-num">06</span><h3 class="home-card-title">Contact</h3><p class="home-card-desc">Let's talk about your next project.</p><span class="home-card-arrow">${iconArrow}</span></a>
+      </div>
+    </div>
+  </section>
+`
+
+const pages: Record<PageKey, string> = {
+  home: homeHero + homeOverview,
+  about: pageHero('about', `<a class="btn btn-primary" href="${base}contact.html">Work with me ${iconArrow}</a><a class="btn btn-ghost" href="${base}Sande-Ronald-CV.pdf" download="Sande-Ronald-CV.pdf">Download CV</a>`) + aboutSection,
+  services: pageHero('services', `<a class="btn btn-primary" href="${base}contact.html">Start a project ${iconArrow}</a><a class="btn btn-ghost" href="${base}projects.html">See projects</a>`) + servicesSection,
+  projects: pageHero('projects', `<a class="btn btn-primary" href="${base}contact.html">Build something ${iconArrow}</a><a class="btn btn-ghost" href="${base}skills.html">View skills</a>`) + projectsSection,
+  skills: pageHero('skills', `<a class="btn btn-primary" href="${base}projects.html">See projects ${iconArrow}</a><a class="btn btn-ghost" href="${base}contact.html">Hire me</a>`) + skillsSection,
+  experience: pageHero('experience', `<a class="btn btn-primary" href="${base}contact.html">Get in touch ${iconArrow}</a><a class="btn btn-ghost" href="${base}about.html">About me</a>`) + experienceSection,
+  contact: pageHero('contact', `<a class="btn btn-primary" href="mailto:sande.ronald@example.com">Email me ${iconArrow}</a><a class="btn btn-ghost" href="${base}Sande-Ronald-CV.pdf" download="Sande-Ronald-CV.pdf">Download CV</a>`) + contactSection,
+}
+
+document.querySelector<HTMLDivElement>('#app')!.innerHTML = `${header}<main id="main">${pages[page] || pages.home}</main>${footer}`
+
 // --- Mobile menu ---
-const toggle = document.getElementById('menu-toggle') as HTMLButtonElement
-const navLinks = document.getElementById('nav-links') as HTMLElement
-
-toggle.addEventListener('click', () => {
-  const open = navLinks.classList.toggle('is-open')
-  toggle.classList.toggle('is-open', open)
-  toggle.setAttribute('aria-expanded', String(open))
-  toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu')
-})
-
-// Close menu when a nav link is clicked
-navLinks.querySelectorAll('a').forEach((link) => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('is-open')
-    toggle.classList.remove('is-open')
-    toggle.setAttribute('aria-expanded', 'false')
-    toggle.setAttribute('aria-label', 'Open menu')
+const toggle = document.getElementById('menu-toggle') as HTMLButtonElement | null
+const navLinks = document.getElementById('nav-links') as HTMLElement | null
+if (toggle && navLinks) {
+  toggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('is-open')
+    toggle.classList.toggle('is-open', open)
+    toggle.setAttribute('aria-expanded', String(open))
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu')
   })
-})
+  navLinks.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('is-open')
+      toggle.classList.remove('is-open')
+      toggle.setAttribute('aria-expanded', 'false')
+      toggle.setAttribute('aria-label', 'Open menu')
+    })
+  })
+}
 
 // --- Header scroll state ---
-const header = document.getElementById('site-header') as HTMLElement
-const onScroll = () => {
-  header.classList.toggle('is-scrolled', window.scrollY > 10)
-}
+const siteHeader = document.getElementById('site-header') as HTMLElement | null
+const onScroll = () => { siteHeader?.classList.toggle('is-scrolled', window.scrollY > 10) }
 window.addEventListener('scroll', onScroll, { passive: true })
 onScroll()
 
 // --- Reveal on scroll ---
 const revealElements = document.querySelectorAll<HTMLElement>('.reveal')
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible')
-        observer.unobserve(entry.target)
-      }
-    })
-  },
-  { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
-)
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-visible')
+      observer.unobserve(entry.target)
+    }
+  })
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' })
 revealElements.forEach((el) => observer.observe(el))
 
-// --- Animated typing text ---
+// --- Animated typing text (home) ---
 const typingEl = document.getElementById('typing-text')
 if (typingEl) {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -434,37 +489,19 @@ if (typingEl) {
     let charIndex = 0
     let deleting = false
     typingEl.textContent = ''
-
     const typeStep = () => {
       const currentRole = typedRoles[roleIndex]
-
       if (deleting) {
         charIndex -= 1
         typingEl.textContent = currentRole.slice(0, charIndex)
-
-        if (charIndex === 0) {
-          deleting = false
-          roleIndex = (roleIndex + 1) % typedRoles.length
-          window.setTimeout(typeStep, 320)
-          return
-        }
-
-        window.setTimeout(typeStep, 45)
-        return
+        if (charIndex === 0) { deleting = false; roleIndex = (roleIndex + 1) % typedRoles.length; window.setTimeout(typeStep, 320); return }
+        window.setTimeout(typeStep, 45); return
       }
-
       charIndex += 1
       typingEl.textContent = currentRole.slice(0, charIndex)
-
-      if (charIndex === currentRole.length) {
-        deleting = true
-        window.setTimeout(typeStep, 1700)
-        return
-      }
-
+      if (charIndex === currentRole.length) { deleting = true; window.setTimeout(typeStep, 1700); return }
       window.setTimeout(typeStep, 85)
     }
-
     window.setTimeout(typeStep, 450)
   }
 }
@@ -473,9 +510,6 @@ if (typingEl) {
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     const swUrl = `${import.meta.env.BASE_URL}sw.js`
-    navigator.serviceWorker.register(swUrl).catch(() => {
-      // Service worker registration failed (e.g. non-HTTPS local context); app still works.
-    })
+    navigator.serviceWorker.register(swUrl).catch(() => {})
   })
 }
-
