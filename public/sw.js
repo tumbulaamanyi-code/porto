@@ -1,11 +1,16 @@
-/* Simple service worker for the portfolio PWA.
- * Provides installability and basic offline support on GitHub Pages (/porto/). */
-const CACHE_NAME = 'ac-portfolio-v2';
+﻿/* Simple service worker for the portfolio PWA. */
+const CACHE_NAME = 'ac-portfolio-v3';
 const BASE = '/porto/';
 
 const PRECACHE_URLS = [
   BASE,
   BASE + 'index.html',
+  BASE + 'about.html',
+  BASE + 'services.html',
+  BASE + 'projects.html',
+  BASE + 'skills.html',
+  BASE + 'experience.html',
+  BASE + 'contact.html',
   BASE + 'favicon.svg',
   BASE + 'icons.svg',
   BASE + 'manifest.webmanifest',
@@ -34,13 +39,9 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
-
   const url = new URL(request.url);
-
-  // Only handle same-origin requests
   if (url.origin !== self.location.origin) return;
 
-  // Navigation requests: network-first, fallback to cached index.html
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
@@ -49,12 +50,11 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
           return response;
         })
-        .catch(() => caches.match(BASE + 'index.html'))
+        .catch(() => caches.match(request).then((r) => r || caches.match(BASE + 'index.html')))
     );
     return;
   }
 
-  // Static assets: cache-first, then network (and cache the result)
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;
