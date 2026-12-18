@@ -151,17 +151,69 @@ const header = `
 const footer = `
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="footer-brand">
-        <span class="brand-mark" aria-hidden="true">SR</span>
-        <div>
-          <p class="footer-name">Sande Ronald</p>
-          <p class="footer-tagline">Design. Develop. Deliver.</p>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="brand-mark" aria-hidden="true">SR</span>
+          <div>
+            <p class="footer-name">Sande Ronald</p>
+            <p class="footer-tagline">Software Developer &amp; Innovator</p>
+          </div>
+        </div>
+        <div class="footer-social">
+          <a href="https://wa.me/256775390691" class="social-link" aria-label="WhatsApp" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12c0-4.9-3.88-8.88-8.66-9.42C12.04 2 12 2 12 2s-0.04 0-0.06 0C3.89 2 0 5.99 0 12c0 5.54 4.28 10.11 9.82 11.16 0.9 0.12 1.82 0.12 2.72 0.12 4.85 0 8.84-3.69 9.54-8.55 0.67 0.1 1.35 0.16 2.04 0.16 5.47 0 9.92-4.43 9.92-9.92 0-0.27-0.02-0.53-0.06-0.79z"/></svg>
+          </a>
+          <a href="mailto:sanderonald456@gmail.com" class="social-link" aria-label="Email">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </a>
+          <a href="https://github.com/tumbulaamanyi-code/porto" class="social-link" aria-label="GitHub" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-0.94-2.61c3.14-3.56 2.46-8.37-0.24-11.57a4.17 4.17 0 0 0-1.6-1.83c-4.12-3.07-7.4-0.48-7.4 3.86M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-0.94-2.61c3.14-3.56 2.46-8.37-0.24-11.57a4.17 4.17 0 0 0-1.6-1.83c-4.12-3.07-7.4-0.48-7.4 3.86M20 8v4m-8 0H4m12 0h8M4 4h16v12H4z"/></svg>
+          </a>
+        </div>
+        <div class="footer-newsletter">
+          <p class="footer-newsletter-title">Subscribe to updates</p>
+          <form class="footer-newsletter-form">
+            <input type="email" placeholder="your@email.com" required />
+            <button type="submit" class="btn btn-primary">Join</button>
+          </form>
         </div>
       </div>
-      <div class="footer-links">
-        ${navItems.map((n) => `<a href="${n.href}"${n.key === page ? ' aria-current="page"' : ''}>${n.label}</a>`).join('')}
+
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4 class="footer-col-title">Company</h4>
+          <ul class="footer-col-links">
+            <li><a href="${base}about.html">About</a></li>
+            <li><a href="${base}contact.html">Contact</a></li>
+            <li><a href="${base}Sande-Ronald-CV.pdf" download="Sande-Ronald-CV.pdf">Download CV</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Services</h4>
+          <ul class="footer-col-links">
+            <li><a href="${base}services.html">Web Design</a></li>
+            <li><a href="${base}services.html">Software Development</a></li>
+            <li><a href="${base}services.html">Graphics Design</a></li>
+            <li><a href="${base}services.html">System Development</a></li>
+            <li><a href="${base}services.html">Cybersecurity</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Get in Touch</h4>
+          <ul class="footer-contact">
+            <li><a href="mailto:sanderonald456@gmail.com">sanderonald456@gmail.com</a></li>
+            <li><a href="mailto:tumbulaamanyi@gmail.com">tumbulaamanyi@gmail.com</a></li>
+            <li><a href="tel:256775390691">+256 775 390691</a></li>
+            <li><a href="tel:256742983330">+256 742 983330</a></li>
+            <li>Kampala, Uganda</li>
+          </ul>
+        </div>
       </div>
-      <p class="footer-copy">&copy; ${new Date().getFullYear()} Sande Ronald. Crafted with care.</p>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; ${new Date().getFullYear()} Sande Ronald. All rights reserved.</p>
+        <p class="footer-copy">Designed &amp; built with the SR brand.</p>
+      </div>
     </div>
   </footer>
 `
