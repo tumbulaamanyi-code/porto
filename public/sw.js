@@ -1,5 +1,5 @@
 ﻿/* Simple service worker for the portfolio PWA. */
-const CACHE_NAME = 'ac-portfolio-v3';
+const CACHE_NAME = 'sr-portfolio-v4';
 const BASE = '/porto/';
 
 const PRECACHE_URLS = [
@@ -17,7 +17,14 @@ const PRECACHE_URLS = [
   BASE + 'icon-192.png',
   BASE + 'icon-512.png',
   BASE + 'profile.svg',
-  BASE + 'Sande-Ronald-CV.pdf'
+  BASE + 'logo.svg',
+  BASE + 'Sande-Ronald-CV.pdf',
+  BASE + 'sande-1.jpg',
+  BASE + 'sande-2.jpg',
+  BASE + 'sande-3.jpg',
+  BASE + 'sande-4.jpg',
+  BASE + 'sande-5.jpg',
+  BASE + 'sande-6.jpg'
 ];
 
 self.addEventListener('install', (event) => {

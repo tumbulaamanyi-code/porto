@@ -21,24 +21,28 @@ const projects = [
     title: 'Nova Studio Website',
     desc: 'A responsive marketing site for a creative studio, focused on clarity, speed, and a memorable first impression.',
     color: '#DCE8D8',
+    image: 'sande-1.jpg',
   },
   {
     tag: 'Software Development',
     title: 'Inventory Management App',
     desc: 'A desktop/web tool that streamlined stock tracking and reporting, cutting manual work for a small business.',
     color: '#E8E1D8',
+    image: 'sande-2.jpg',
   },
   {
     tag: 'Graphics Design',
     title: 'Brand Identity Suite',
     desc: 'Logo, color system, and social templates crafted to give a local brand a confident, consistent voice.',
     color: '#DDE6EC',
+    image: 'sande-3.jpg',
   },
   {
     tag: 'System Development',
     title: 'School Records System',
     desc: 'A structured system for managing student records, attendance, and reports with a focus on reliability.',
     color: '#E6DDD8',
+    image: 'sande-4.jpg',
   },
 ]
 
@@ -262,7 +266,7 @@ const homeHero = `
       <div class="hero-visual">
         <div class="hero-portrait-shell">
           <div class="hero-portrait">
-            <img src="${base}profile.svg" alt="Professional portrait of Sande Ronald" width="520" height="650" />
+            <img src="${base}sande-6.jpg" alt="Professional portrait of Sande Ronald" width="520" height="650" />
             <div class="hero-portrait-overlay" aria-hidden="true"></div>
             <div class="hero-portrait-badge"><span class="badge-dot"></span>Open to work</div>
             <div class="hero-portrait-info"><span class="hero-portrait-role">ICT Professional</span><span class="hero-portrait-name">Sande Ronald</span></div>
@@ -315,17 +319,10 @@ const projectsSection = `
         ${projects.map((p, i) => `
           <article class="work-card reveal" style="--delay:${i * 0.06}s">
             <div class="work-visual" style="background-color:${p.color};">
-              <div class="work-visual-inner">
+              <img class="work-photo" src="${base}${p.image}" alt="${p.title} - ${p.tag} project by Sande Ronald" loading="lazy" />
+              <div class="work-visual-overlay">
                 <span class="work-index">0${i + 1}</span>
-                <div class="work-mockup">
-                  <div class="work-mockup-bar"><span></span><span></span><span></span></div>
-                  <div class="work-mockup-body">
-                    <div class="wm-line wm-line--title"></div>
-                    <div class="wm-line wm-line--mid"></div>
-                    <div class="wm-line wm-line--short"></div>
-                    <div class="wm-block"></div>
-                  </div>
-                </div>
+                <span class="work-visual-tag">${p.tag}</span>
               </div>
             </div>
             <div class="work-meta">
@@ -345,7 +342,7 @@ const aboutSection = `
       <div class="about-visual reveal">
         <div class="about-photo">
           <div class="about-photo-inner">
-            <img src="${base}profile.svg" alt="Sande Ronald" width="480" height="600" class="about-photo-img" />
+            <img src="${base}sande-5.jpg" alt="Sande Ronald" width="480" height="600" class="about-photo-img" />
             <div class="about-photo-caption">
               <span class="caption-name">Sande Ronald</span>
               <span class="caption-role">ICT Professional</span>
@@ -364,7 +361,7 @@ const aboutSection = `
         <p class="body-text">I believe good technology should feel simple. Whether it's a website, an app, a visual identity, or a full system, I focus on work that's clear, reliable, and built with care.</p>
         <div class="about-signature">
           <div class="signature-mark" aria-hidden="true">
-            <svg viewBox="0 0 120 40" width="120" height="40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 28C15 28 18 10 28 12C38 14 30 32 40 28C50 24 55 8 65 14C75 20 68 32 78 28C88 24 95 18 115 20" stroke="#5C6B52" stroke-width="2" stroke-linecap="round"/></svg>
+            <svg viewBox="0 0 120 40" width="120" height="40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 28C15 28 18 10 28 12C38 14 30 32 40 28C50 24 55 8 65 14C75 20 68 32 78 28C88 24 95 18 115 20" stroke="#00BFFF" stroke-width="2" stroke-linecap="round"/></svg>
           </div>
           <span class="signature-label">Sande Ronald</span>
         </div>
@@ -479,6 +476,24 @@ const homeOverview = `
         <a class="home-card reveal" style="--delay:.15s" href="${base}skills.html"><span class="home-card-num">04</span><h3 class="home-card-title">Skills</h3><p class="home-card-desc">A technical dashboard of my core stack.</p><span class="home-card-arrow">${iconArrow}</span></a>
         <a class="home-card reveal" style="--delay:.2s" href="${base}experience.html"><span class="home-card-num">05</span><h3 class="home-card-title">Experience</h3><p class="home-card-desc">A practical journey of hands-on growth.</p><span class="home-card-arrow">${iconArrow}</span></a>
         <a class="home-card reveal" style="--delay:.25s" href="${base}contact.html"><span class="home-card-num">06</span><h3 class="home-card-title">Contact</h3><p class="home-card-desc">Let's talk about your next project.</p><span class="home-card-arrow">${iconArrow}</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-gallery">
+    <div class="container">
+      <div class="section-heading section-heading--row reveal">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>In action</p>
+          <h2 class="section-title">A glimpse of <span class="title-italic">my work &amp; passion.</span></h2>
+        </div>
+        <p class="section-lead">Moments from projects, workspace, and the craft behind the solutions I build.</p>
+      </div>
+      <div class="gallery-grid">
+        ${['sande-1.jpg','sande-2.jpg','sande-3.jpg','sande-4.jpg','sande-5.jpg','sande-6.jpg'].map((img, i) => `
+          <figure class="gallery-item reveal" style="--delay:${i * 0.05}s">
+            <img src="${base}${img}" alt="Sande Ronald portfolio photo ${i + 1}" loading="lazy" />
+          </figure>`).join('')}
       </div>
     </div>
   </section>
