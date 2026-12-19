@@ -1,4 +1,4 @@
-﻿import './style.css'
+import './style.css'
 
 type PageKey = 'home' | 'about' | 'services' | 'projects' | 'skills' | 'experience' | 'contact'
 
@@ -21,14 +21,14 @@ const projects = [
     title: 'Nova Studio Website',
     desc: 'A responsive marketing site for a creative studio, focused on clarity, speed, and a memorable first impression.',
     color: '#DCE8D8',
-    image: 'sande-1.jpg',
+    image: 'sande-4.jpg',
   },
   {
     tag: 'Software Development',
     title: 'Inventory Management App',
     desc: 'A desktop/web tool that streamlined stock tracking and reporting, cutting manual work for a small business.',
     color: '#E8E1D8',
-    image: 'sande-2.jpg',
+    image: 'sande-5.jpg',
   },
   {
     tag: 'Graphics Design',
@@ -55,7 +55,7 @@ const services = [
   {
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>`,
     title: 'Software Development',
-    desc: 'Custom applications built to solve real problems — reliable, maintainable, and easy to use.',
+    desc: 'Custom applications built to solve real problems â€” reliable, maintainable, and easy to use.',
   },
   {
     icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>`,
@@ -92,38 +92,59 @@ const technicalSkills = [
 const typedRoles = ['web designer', 'software developer', 'graphics designer', 'systems developer', 'ICT problem solver']
 
 const experience = [
-  { period: '2024 — Present', role: 'Freelance ICT Professional', place: 'Independent', desc: 'Designing and building websites, software tools, graphics, and systems for clients with a focus on clarity, reliability, and real-world impact.' },
-  { period: '2023 — 2024', role: 'Web & Systems Projects', place: 'Project-based', desc: 'Delivered responsive websites and practical management systems, handling everything from planning and UI to deployment and support.' },
-  { period: '2022 — 2023', role: 'Graphics & Digital Support', place: 'Community & clients', desc: 'Created brand visuals and provided hands-on IT support, helping people and small teams communicate clearly and work smoothly.' },
+  { period: '2024 â€” Present', role: 'Freelance ICT Professional', place: 'Independent', desc: 'Designing and building websites, software tools, graphics, and systems for clients with a focus on clarity, reliability, and real-world impact.' },
+  { period: '2023 â€” 2024', role: 'Web & Systems Projects', place: 'Project-based', desc: 'Delivered responsive websites and practical management systems, handling everything from planning and UI to deployment and support.' },
+  { period: '2022 â€” 2023', role: 'Graphics & Digital Support', place: 'Community & clients', desc: 'Created brand visuals and provided hands-on IT support, helping people and small teams communicate clearly and work smoothly.' },
 ]
 
 const pageMeta: Record<PageKey, { title: string; eyebrow: string; heading: string; accent: string; lead: string }> = {
-  home: { title: 'Home', eyebrow: 'Sande Ronald — ICT Professional', heading: 'Building digital <span class="title-italic">solutions</span> that work beautifully.', accent: '', lead: '' },
-  about: { title: 'About', eyebrow: 'About me', heading: 'A curious mind with a <span class="title-italic">passion for building.</span>', accent: '', lead: 'I turn ideas into practical digital solutions — blending design, code, and systems thinking to make technology feel simple and useful.' },
+  home: { title: 'Home', eyebrow: 'Sande Ronald â€” ICT Professional', heading: 'Building digital <span class="title-italic">solutions</span> that work beautifully.', accent: '', lead: '' },
+  about: { title: 'About', eyebrow: 'About me', heading: 'A curious mind with a <span class="title-italic">passion for building.</span>', accent: '', lead: 'I turn ideas into practical digital solutions â€” blending design, code, and systems thinking to make technology feel simple and useful.' },
   services: { title: 'Services', eyebrow: 'What I do', heading: 'Services built around <span class="title-italic">your needs.</span>', accent: '', lead: 'From a single graphic to a complete system, I offer a range of ICT services to help you grow with confidence.' },
   projects: { title: 'Projects', eyebrow: 'Selected work', heading: 'Projects that bring ideas <span class="title-italic">to life.</span>', accent: '', lead: 'A selection of work that reflects my range across web, software, graphics, and systems development.' },
   skills: { title: 'Skills', eyebrow: 'Technical skills', heading: 'A dashboard of the <span class="title-italic">tools I work with.</span>', accent: '', lead: 'From responsive interfaces to secure back-end systems, these are the technologies I use to build reliable digital products.' },
-  experience: { title: 'Experience', eyebrow: 'My journey', heading: 'Experience shaped by <span class="title-italic">real work.</span>', accent: '', lead: 'A practical path through design, development, and IT support — learning by building and delivering for real needs.' },
+  experience: { title: 'Experience', eyebrow: 'My journey', heading: 'Experience shaped by <span class="title-italic">real work.</span>', accent: '', lead: 'A practical path through design, development, and IT support â€” learning by building and delivering for real needs.' },
   contact: { title: 'Contact', eyebrow: 'Get in touch', heading: "Let's build something <span class=\"title-italic\">great together.</span>", accent: '', lead: "Have a project in mind, or just want to say hello? I'd love to hear from you." },
 }
 
-const motionGraphic = `
+const heroImages: Record<PageKey, string> = {
+  home: 'sande-6.jpg',
+  about: 'sande-5.jpg',
+  services: 'sande-1.jpg',
+  projects: 'sande-2.jpg',
+  skills: 'sande-3.jpg',
+  experience: 'sande-4.jpg',
+  contact: 'sande-6.jpg',
+}
+
+const motionGraphic = (key: PageKey) => `
   <div class="page-hero-art" aria-hidden="true">
     <div class="orb orb-a"></div>
     <div class="orb orb-b"></div>
     <div class="orb orb-c"></div>
     <svg class="hero-lines" viewBox="0 0 520 520" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="260" cy="260" r="110" stroke="rgba(92,107,82,0.35)" />
-      <circle cx="260" cy="260" r="170" stroke="rgba(92,107,82,0.22)" />
-      <circle cx="260" cy="260" r="235" stroke="rgba(92,107,82,0.14)" />
-      <path d="M25 260H495M260 25V495" stroke="rgba(92,107,82,0.12)" />
-      <path d="M95 95L425 425M425 95L95 425" stroke="rgba(92,107,82,0.08)" />
-      <circle class="orbit-dot orbit-dot-a" cx="260" cy="90" r="6" fill="#7FA06E" />
-      <circle class="orbit-dot orbit-dot-b" cx="430" cy="260" r="5" fill="#5C6B52" />
-      <circle class="orbit-dot orbit-dot-c" cx="120" cy="360" r="4" fill="#A8B89A" />
+      <circle cx="260" cy="260" r="110" stroke="rgba(0,191,255,0.35)" />
+      <circle cx="260" cy="260" r="170" stroke="rgba(0,191,255,0.22)" />
+      <circle cx="260" cy="260" r="235" stroke="rgba(57,255,20,0.14)" />
+      <path d="M25 260H495M260 25V495" stroke="rgba(0,191,255,0.12)" />
+      <path d="M95 95L425 425M425 95L95 425" stroke="rgba(57,255,20,0.08)" />
+      <circle class="orbit-dot orbit-dot-a" cx="260" cy="90" r="6" fill="#00BFFF" />
+      <circle class="orbit-dot orbit-dot-b" cx="430" cy="260" r="5" fill="#39FF14" />
+      <circle class="orbit-dot orbit-dot-c" cx="120" cy="360" r="4" fill="#00BFFF" />
     </svg>
     <div class="float-card float-card-a"><span class="float-card-label">Focus</span><strong>Quality</strong></div>
     <div class="float-card float-card-b"><span class="float-card-label">Approach</span><strong>Design + Code</strong></div>
+    <div class="hero-motion-photo">
+      <div class="hero-motion-photo-glow"></div>
+      <div class="hero-motion-photo-frame">
+        <img src="${base}${heroImages[key]}" alt="Sande Ronald" class="hero-motion-photo-img" />
+        <div class="hero-motion-photo-shine"></div>
+        <div class="hero-motion-sparkles">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="hero-motion-photo-badge"><span class="badge-dot"></span>Sande Ronald</div>
+    </div>
   </div>
 `
 const iconArrow = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`
@@ -233,7 +254,7 @@ const pageHero = (key: PageKey, extraActions = '') => {
           <p class="hero-lead">${m.lead}</p>
           <div class="hero-actions">${extraActions}</div>
         </div>
-        ${motionGraphic}
+        ${motionGraphic(key)}
       </div>
       <a class="scroll-hint" href="#content" aria-label="Scroll to content">
         <span class="scroll-hint-line"></span>
@@ -265,9 +286,13 @@ const homeHero = `
       </div>
       <div class="hero-visual">
         <div class="hero-portrait-shell">
-          <div class="hero-portrait">
+          <div class="hero-portrait hero-portrait--motion">
             <img src="${base}sande-6.jpg" alt="Professional portrait of Sande Ronald" width="520" height="650" />
             <div class="hero-portrait-overlay" aria-hidden="true"></div>
+            <div class="hero-motion-photo-shine" aria-hidden="true"></div>
+            <div class="hero-motion-sparkles" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
             <div class="hero-portrait-badge"><span class="badge-dot"></span>Open to work</div>
             <div class="hero-portrait-info"><span class="hero-portrait-role">ICT Professional</span><span class="hero-portrait-name">Sande Ronald</span></div>
           </div>
@@ -342,7 +367,7 @@ const aboutSection = `
       <div class="about-visual reveal">
         <div class="about-photo">
           <div class="about-photo-inner">
-            <img src="${base}sande-5.jpg" alt="Sande Ronald" width="480" height="600" class="about-photo-img" />
+            <img src="${base}sande-3.jpg" alt="Sande Ronald" width="480" height="600" class="about-photo-img" />
             <div class="about-photo-caption">
               <span class="caption-name">Sande Ronald</span>
               <span class="caption-role">ICT Professional</span>
@@ -357,7 +382,7 @@ const aboutSection = `
       <div class="about-copy reveal">
         <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>About me</p>
         <h2 class="section-title">A curious mind with a <span class="title-italic">passion for building.</span></h2>
-        <p class="body-text">I'm an ICT professional who loves turning ideas into real, working solutions. My journey in technology spans web design, software development, graphics design, and system development — giving me a well-rounded perspective on how to bring a project to life from concept to finish.</p>
+        <p class="body-text">I'm an ICT professional who loves turning ideas into real, working solutions. My journey in technology spans web design, software development, graphics design, and system development â€” giving me a well-rounded perspective on how to bring a project to life from concept to finish.</p>
         <p class="body-text">I believe good technology should feel simple. Whether it's a website, an app, a visual identity, or a full system, I focus on work that's clear, reliable, and built with care.</p>
         <div class="about-signature">
           <div class="signature-mark" aria-hidden="true">
@@ -467,7 +492,7 @@ const homeOverview = `
       <div class="section-heading reveal">
         <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Explore</p>
         <h2 class="section-title">Everything you need to know, <span class="title-italic">in one place.</span></h2>
-        <p class="section-lead">Browse my services, projects, technical skills, and experience — each on its own page.</p>
+        <p class="section-lead">Browse my services, projects, technical skills, and experience - each on its own page.</p>
       </div>
       <div class="home-cards">
         <a class="home-card reveal" href="${base}about.html"><span class="home-card-num">01</span><h3 class="home-card-title">About</h3><p class="home-card-desc">Who I am and how I approach technology.</p><span class="home-card-arrow">${iconArrow}</span></a>
@@ -479,8 +504,10 @@ const homeOverview = `
       </div>
     </div>
   </section>
+`
 
-  <section class="section section-gallery">
+const gallerySection = `
+  <section class="section section-gallery" id="gallery">
     <div class="container">
       <div class="section-heading section-heading--row reveal">
         <div>
@@ -501,7 +528,7 @@ const homeOverview = `
 
 const pages: Record<PageKey, string> = {
   home: homeHero + homeOverview,
-  about: pageHero('about', `<a class="btn btn-primary" href="${base}contact.html">Work with me ${iconArrow}</a><a class="btn btn-ghost" href="${base}Sande-Ronald-CV.pdf" download="Sande-Ronald-CV.pdf">Download CV</a>`) + aboutSection,
+  about: pageHero('about', `<a class="btn btn-primary" href="${base}contact.html">Work with me ${iconArrow}</a><a class="btn btn-ghost" href="${base}Sande-Ronald-CV.pdf" download="Sande-Ronald-CV.pdf">Download CV</a>`) + aboutSection + gallerySection,
   services: pageHero('services', `<a class="btn btn-primary" href="${base}contact.html">Start a project ${iconArrow}</a><a class="btn btn-ghost" href="${base}projects.html">See projects</a>`) + servicesSection,
   projects: pageHero('projects', `<a class="btn btn-primary" href="${base}contact.html">Build something ${iconArrow}</a><a class="btn btn-ghost" href="${base}skills.html">View skills</a>`) + projectsSection,
   skills: pageHero('skills', `<a class="btn btn-primary" href="${base}projects.html">See projects ${iconArrow}</a><a class="btn btn-ghost" href="${base}contact.html">Hire me</a>`) + skillsSection,
