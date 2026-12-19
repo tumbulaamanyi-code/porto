@@ -468,20 +468,42 @@ const contactSection = `
       <p class="eyebrow eyebrow--center"><span class="eyebrow-line" aria-hidden="true"></span>Get in touch<span class="eyebrow-line" aria-hidden="true"></span></p>
       <h2 class="contact-title">Let's build something <span class="title-italic">great together.</span></h2>
       <p class="contact-lead">Have a project in mind, or just want to say hello? I'd love to hear from you. Let's talk about how I can help.</p>
-      <div class="contact-actions">
-        <a class="btn btn-primary" href="mailto:sanderonald456@gmail.com">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          Email me
-        </a>
-        <a class="btn btn-ghost" href="${base}Sande-Ronald-CV.pdf" download="Sande-Ronald-CV.pdf">Download CV</a>
-      </div>
-      <div class="contact-details">
-        <div class="contact-detail"><span class="contact-detail-label">Email</span><a class="contact-detail-value" href="mailto:sanderonald456@gmail.com">sanderonald456@gmail.com</a></div>
-        <div class="contact-detail"><span class="contact-detail-label">Email</span><a class="contact-detail-value" href="mailto:tumbulaamanyi@gmail.com">tumbulaamanyi@gmail.com</a></div>
-        <div class="contact-detail"><span class="contact-detail-label">Email</span><a class="contact-detail-value" href="mailto:pythonking456@gmail.com">pythonking456@gmail.com</a></div>
-        <div class="contact-detail"><span class="contact-detail-label">WhatsApp</span><a class="contact-detail-value" href="https://wa.me/256775390691">256775390691</a></div>
-        <div class="contact-detail"><span class="contact-detail-label">Tel</span><a class="contact-detail-value" href="tel:256742983330">256742983330</a></div>
-        <div class="contact-detail"><span class="contact-detail-label">Availability</span><span class="contact-detail-value"><span class="avail-dot"></span>Open to opportunities</span></div>
+
+      <div class="contact-grid">
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="form-row">
+            <label class="form-field"><span>Full name *</span><input type="text" name="name" required placeholder="Your name" /></label>
+            <label class="form-field"><span>Email</span><input type="email" name="email" placeholder="you@example.com" /></label>
+          </div>
+          <div class="form-row">
+            <label class="form-field"><span>Phone / WhatsApp</span><input type="text" name="phone" placeholder="+256..." /></label>
+            <label class="form-field"><span>Subject</span><input type="text" name="subject" placeholder="Project inquiry" /></label>
+          </div>
+          <label class="form-field"><span>Message *</span><textarea name="message" rows="6" required placeholder="Tell me about your project or question..."></textarea></label>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="contact-submit">Send message</button>
+            <p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
+          </div>
+          <p class="form-note">Messages are saved securely to the portfolio backend. You can also reach me directly by email or WhatsApp.</p>
+        </form>
+
+        <div class="contact-side">
+          <div class="contact-side-card">
+            <h3 class="contact-side-title">Direct contact</h3>
+            <div class="contact-details contact-details--stack">
+              <div class="contact-detail"><span class="contact-detail-label">Email</span><a class="contact-detail-value" href="mailto:sanderonald456@gmail.com">sanderonald456@gmail.com</a></div>
+              <div class="contact-detail"><span class="contact-detail-label">Email</span><a class="contact-detail-value" href="mailto:tumbulaamanyi@gmail.com">tumbulaamanyi@gmail.com</a></div>
+              <div class="contact-detail"><span class="contact-detail-label">Email</span><a class="contact-detail-value" href="mailto:pythonking456@gmail.com">pythonking456@gmail.com</a></div>
+              <div class="contact-detail"><span class="contact-detail-label">WhatsApp</span><a class="contact-detail-value" href="https://wa.me/256775390691">256775390691</a></div>
+              <div class="contact-detail"><span class="contact-detail-label">Tel</span><a class="contact-detail-value" href="tel:256742983330">256742983330</a></div>
+              <div class="contact-detail"><span class="contact-detail-label">Availability</span><span class="contact-detail-value"><span class="avail-dot"></span>Open to opportunities</span></div>
+            </div>
+            <div class="contact-actions contact-actions--side">
+              <a class="btn btn-ghost" href="mailto:sanderonald456@gmail.com">Email directly</a>
+              <a class="btn btn-ghost" href="${base}Sande-Ronald-CV.pdf" download="Sande-Ronald-CV.pdf">Download CV</a>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -609,4 +631,89 @@ if ('serviceWorker' in navigator) {
     const swUrl = `${import.meta.env.BASE_URL}sw.js`
     navigator.serviceWorker.register(swUrl).catch(() => {})
   })
+}
+// --- Backend API wiring ---
+const API_BASE = (import.meta.env.VITE_API_BASE as string | undefined)
+  || ((location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+    ? 'http://localhost/ppp/sums/public/api/index.php'
+    : `${import.meta.env.BASE_URL}api/index.php`);
+
+async function postToApi(action: string, payload: Record<string, string>) {
+  const res = await fetch(`${API_BASE}?action=${encodeURIComponent(action)}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  const text = await res.text();
+  let data: any = null;
+  try { data = JSON.parse(text); } catch { /* non-JSON (e.g. static host) */ }
+  if (!res.ok || !data) {
+    const msg = (data as any)?.error || 'Backend unavailable. Please email me directly.';
+    throw new Error(msg);
+  }
+  return data;
+}
+
+// Contact form
+const contactForm = document.getElementById('contact-form') as HTMLFormElement | null;
+const contactStatus = document.getElementById('contact-status') as HTMLElement | null;
+const contactSubmit = document.getElementById('contact-submit') as HTMLButtonElement | null;
+if (contactForm) {
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!contactStatus || !contactSubmit) return;
+    const fd = new FormData(contactForm);
+    const payload = {
+      name: String(fd.get('name') || '').trim(),
+      email: String(fd.get('email') || '').trim(),
+      phone: String(fd.get('phone') || '').trim(),
+      subject: String(fd.get('subject') || '').trim(),
+      message: String(fd.get('message') || '').trim(),
+    };
+    if (!payload.name || !payload.message) {
+      contactStatus.textContent = 'Please enter your name and message.';
+      contactStatus.className = 'form-status is-error';
+      return;
+    }
+    contactSubmit.disabled = true;
+    contactSubmit.textContent = 'Sending...';
+    contactStatus.textContent = '';
+    contactStatus.className = 'form-status';
+    try {
+      const data = await postToApi('contact', payload);
+      contactStatus.textContent = data.message || 'Message sent successfully.';
+      contactStatus.className = 'form-status is-success';
+      contactForm.reset();
+    } catch (err: any) {
+      contactStatus.textContent = err?.message || 'Could not send message. Please email sanderonald456@gmail.com.';
+      contactStatus.className = 'form-status is-error';
+    } finally {
+      contactSubmit.disabled = false;
+      contactSubmit.textContent = 'Send message';
+    }
+  });
+}
+
+// Newsletter form (footer)
+const newsletterForm = document.querySelector('.footer-newsletter-form') as HTMLFormElement | null;
+if (newsletterForm) {
+  newsletterForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const input = newsletterForm.querySelector('input[type="email"]') as HTMLInputElement | null;
+    const btn = newsletterForm.querySelector('button') as HTMLButtonElement | null;
+    if (!input) return;
+    const email = input.value.trim();
+    if (!email) return;
+    if (btn) { btn.disabled = true; btn.textContent = '...'; }
+    try {
+      await postToApi('subscribe', { email });
+      input.value = '';
+      if (btn) btn.textContent = 'Joined!';
+      setTimeout(() => { if (btn) { btn.textContent = 'Join'; btn.disabled = false; } }, 2000);
+    } catch {
+      // fallback: open mailto
+      window.location.href = `mailto:sanderonald456@gmail.com?subject=${encodeURIComponent('Newsletter subscription')}&body=${encodeURIComponent('Please subscribe: ' + email)}`;
+      if (btn) { btn.textContent = 'Join'; btn.disabled = false; }
+    }
+  });
 }

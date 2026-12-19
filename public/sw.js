@@ -1,5 +1,5 @@
 ﻿/* Simple service worker for the portfolio PWA. */
-const CACHE_NAME = 'sr-portfolio-v4';
+const CACHE_NAME = 'sr-portfolio-v5';
 const BASE = '/porto/';
 
 const PRECACHE_URLS = [

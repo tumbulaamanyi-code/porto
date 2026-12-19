@@ -1,0 +1,121 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio Admin - Sande Ronald</title>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#0b1224;color:#eef3ff;margin:0;padding:24px;}
+    .wrap{max-width:1100px;margin:0 auto;}
+    h1{margin:0 0 6px;font-size:28px;} .muted{color:#a9b7d6}
+    .bar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 24px;align-items:end}
+    input,button{padding:12px 14px;border-radius:10px;border:1px solid #2a3a63;background:#121c36;color:#fff;font:inherit}
+    input{min-width:280px}
+    button{background:#00aeea;border-color:#00aeea;color:#02101f;font-weight:700;cursor:pointer}
+    button.alt{background:transparent;color:#fff;border-color:#3a4f82}
+    .grid{display:grid;grid-template-columns:1fr;gap:16px}
+    .card{background:#121c36;border:1px solid #24345c;border-radius:14px;padding:18px}
+    .card h2{margin:0 0 12px;font-size:18px}
+    table{width:100%;border-collapse:collapse;font-size:14px}
+    th,td{padding:10px 8px;border-bottom:1px solid #24345c;vertical-align:top;text-align:left}
+    th{color:#9ecbff;font-weight:600}
+    .pill{display:inline-block;padding:4px 10px;border-radius:999px;background:#0a2a3a;color:#8fe3ff;font-size:12px}
+    .err{color:#ff9b9b;margin-top:10px} .ok{color:#7dff9a;margin-top:10px}
+    pre{white-space:pre-wrap;word-break:break-word;margin:0}
+    .top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+    a{color:#7fd7ff}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Portfolio Admin</h1>
+        <div class="muted">Sande Ronald &middot; messages & subscribers (local XAMPP backend)</div>
+      </div>
+      <div class="muted">API: <span id="apiLabel"></span></div>
+    </div>
+
+    <div class="bar">
+      <label>Admin key<br><input id="key" type="password" placeholder="Enter admin key" /></label>
+      <label>API base (optional)<br><input id="api" type="text" placeholder="http://localhost/ppp/sums/public/api/index.php" /></label>
+      <button id="load">Load data</button>
+      <button id="saveKey" class="alt">Remember key (this browser)</button>
+    </div>
+    <div id="status" class="muted"></div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Contact messages <span id="msgCount" class="pill">0</span></h2>
+        <div style="overflow:auto">
+          <table>
+            <thead><tr><th>When</th><th>Name</th><th>Contact</th><th>Subject</th><th>Message</th></tr></thead>
+            <tbody id="messages"><tr><td colspan="5" class="muted">No data loaded.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Newsletter subscribers <span id="subCount" class="pill">0</span></h2>
+        <div style="overflow:auto">
+          <table>
+            <thead><tr><th>When</th><th>Email</th></tr></thead>
+            <tbody id="subs"><tr><td colspan="2" class="muted">No data loaded.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:18px">Note: This admin page works when the PHP backend is running (e.g. XAMPP). GitHub Pages cannot run PHP.</p>
+  </div>
+<script>
+  const defaultApi = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+    ? 'http://localhost/ppp/sums/public/api/index.php'
+    : location.origin + location.pathname.replace(/\/admin\.html$/, '') + '/api/index.php';
+  const apiInput = document.getElementById('api');
+  const keyInput = document.getElementById('key');
+  const status = document.getElementById('status');
+  apiInput.value = localStorage.getItem('portfolio_admin_api') || defaultApi;
+  keyInput.value = localStorage.getItem('portfolio_admin_key') || '';
+  document.getElementById('apiLabel').textContent = apiInput.value;
+
+  function esc(s){ return String(s??'').replace(/[&<>"']/g, m=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+  async function load() {
+    const key = keyInput.value.trim();
+    const api = apiInput.value.trim() || defaultApi;
+    document.getElementById('apiLabel').textContent = api;
+    localStorage.setItem('portfolio_admin_api', api);
+    if (!key) { status.innerHTML = '<span class="err">Enter the admin key.</span>'; return; }
+    status.textContent = 'Loading...';
+    try {
+      const [mRes, sRes] = await Promise.all([
+        fetch(`${api}?action=messages&key=${encodeURIComponent(key)}`),
+        fetch(`${api}?action=subscribers&key=${encodeURIComponent(key)}`)
+      ]);
+      const m = await mRes.json();
+      const s = await sRes.json();
+      if (!m.ok) throw new Error(m.error || 'Failed to load messages');
+      if (!s.ok) throw new Error(s.error || 'Failed to load subscribers');
+      const msgs = m.items || [];
+      const subs = s.items || [];
+      document.getElementById('msgCount').textContent = msgs.length;
+      document.getElementById('subCount').textContent = subs.length;
+      document.getElementById('messages').innerHTML = msgs.length ? msgs.map(x => `
+        <tr>
+          <td>${esc(x.created_at || '')}</td>
+          <td>${esc(x.name || '')}</td>
+          <td><div>${esc(x.email || '')}</div><div class="muted">${esc(x.phone || '')}</div></td>
+          <td>${esc(x.subject || '')}</td>
+          <td><pre>${esc(x.message || '')}</pre></td>
+        </tr>`).join('') : '<tr><td colspan="5" class="muted">No messages yet.</td></tr>';
+      document.getElementById('subs').innerHTML = subs.length ? subs.map(x => `
+        <tr><td>${esc(x.created_at || '')}</td><td>${esc(x.email || '')}</td></tr>`).join('') : '<tr><td colspan="2" class="muted">No subscribers yet.</td></tr>';
+      status.innerHTML = '<span class="ok">Loaded successfully.</span>';
+    } catch (e) {
+      status.innerHTML = '<span class="err">' + esc(e.message || 'Error loading data') + '</span>';
+    }
+  }
+  document.getElementById('load').addEventListener('click', load);
+  document.getElementById('saveKey').addEventListener('click', () => { localStorage.setItem('portfolio_admin_key', keyInput.value.trim()); status.innerHTML = '<span class="ok">Key saved in this browser.</span>'; });
+  if (keyInput.value) load();
+</script>
+</body>
+</html>
